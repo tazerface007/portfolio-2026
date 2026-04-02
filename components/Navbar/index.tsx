@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React, { Fragment } from 'react'
 
 const Navbar = () => {
@@ -8,9 +9,10 @@ const Navbar = () => {
             Navbar
         </h1>
         <div className='bg-inherit flex items-center gap-2.5 px-2.5 py-1 rounded-md text-sm text-gray-600 dark:text-gray-400'>
-            <a href="#Home">Home</a>
-            <a href="#About">About</a>
-            <a href="#Contact">Contact</a>
+            <Link href="/" className='hover:text-gray-800 dark:hover:text-gray-200'>Home</Link>
+            <Link href="/about" className='hover:text-gray-800 dark:hover:text-gray-200'>About</Link>
+            <Link href="/contact" className='hover:text-gray-800 dark:hover:text-gray-200'>Contact</Link>
+            <Link href="/login" className='bg-blue-500 text-white px-3 py-1 rounded-md text-sm'>Login</Link>
         </div>
     </nav>
     </Fragment>

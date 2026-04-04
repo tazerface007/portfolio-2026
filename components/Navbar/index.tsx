@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import React, { Fragment } from 'react'
+import ThemeButton from '../ThemeButton'
 
 const Navbar = () => {
   return (
@@ -13,6 +14,9 @@ const Navbar = () => {
             <Link href="/about" className='hover:text-gray-800 dark:hover:text-gray-200'>About</Link>
             <Link href="/contact" className='hover:text-gray-800 dark:hover:text-gray-200'>Contact</Link>
             <Link href="/login" className='bg-blue-500 text-white px-3 py-1 rounded-md text-sm'>Login</Link>
+        </div>
+        <div>
+          <ThemeButton />
         </div>
     </nav>
     </Fragment>

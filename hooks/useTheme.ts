@@ -1,4 +1,5 @@
-import { useLayoutEffect, useState } from "react"
+import { use, useLayoutEffect, useState } from "react"
+import { useTheme as useNextTheme } from "next-themes"
 
 
 type Theme = "light" | "dark"
@@ -10,6 +11,7 @@ type Theme = "light" | "dark"
  */
 const useTheme = () => {
     const [theme, setTheme]  = useState<Theme>()
+    const { theme : nextTheme, setTheme : setNextTheme } = useNextTheme()
     
     const setThemeWithStorage = (newTheme: Theme) => {
         setTheme(newTheme)
@@ -21,12 +23,16 @@ const useTheme = () => {
         
         if (localStorage.getItem("theme")) {
             setTheme(localStorage.getItem("theme") as Theme)
+            setNextTheme(localStorage.getItem("theme") as Theme)
         } else {
             if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
             setTheme("dark")
+            setNextTheme("dark")
             localStorage.setItem("theme", "dark")
         } else {
             setTheme("light")
+            setNextTheme("light")
+
             localStorage.setItem("theme", "light")
         }
         }
@@ -34,8 +40,18 @@ const useTheme = () => {
         
     })()
     }, [])
+
+    useLayoutEffect(() => {
+        (()=>{
+            if (theme) {
+            setNextTheme(theme)
+            }
+        })()
+    }, [setNextTheme, theme])
+
   return {
     theme,
+    nextTheme,
     setTheme,
     setThemeWithStorage
   }
